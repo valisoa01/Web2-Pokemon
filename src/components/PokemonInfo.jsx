@@ -27,6 +27,7 @@ const PokemonInfo = ({ pokemon }) => {
                         {t.type.name}
                     </div>
                 ))}
+                
             </div>
 
             <div className="mt-6 space-y-4">
