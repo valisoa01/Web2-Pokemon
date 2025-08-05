@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 const PokemonInfo = ({ pokemon }) => {
     if (!pokemon) {
         return (
@@ -28,7 +29,7 @@ const PokemonInfo = ({ pokemon }) => {
                 ))}
             </div>
 
-             <div className="mt-6 space-y-4">
+            <div className="mt-6 space-y-4">
                 {pokemon.stats.map((stat) => (
                     <div key={stat.stat.name}>
                         <div className="flex justify-between text-sm font-semibold text-white">
@@ -45,15 +46,26 @@ const PokemonInfo = ({ pokemon }) => {
                 ))}
             </div>
 
-             <div className="mt-6 text-left">
+            <div className="mt-6 text-left">
                 <h2 className="text-md font-bold mb-2 text-white">Moves</h2>
                 <div className="flex flex-wrap gap-2">
-                    {pokemon.moves.slice(0, 3).map((move, index) => (
+                    {pokemon.moves.slice(0, 4).map((move, index) => (
                         <span
                             key={index}
                             className="px-3 py-1 bg-blue-400 text-black rounded-full text-xs font-medium capitalize"
                         >
                             {move.move.name}
+                        </span>
+                    ))}
+                </div>
+            </div>
+
+            <div className="abilities mt-4">
+                <h2 className="text-md font-bold mb-2 text-white">Abilities</h2>
+                <div className="flex flex-wrap gap-2">
+                    {pokemon.abilities.map((abilityObj, index) => (
+                        <span key={index} className="px-3 py-1 bg-green-400 text-black rounded-full text-xs font-medium capitalize">
+                            {abilityObj.ability.name}
                         </span>
                     ))}
                 </div>

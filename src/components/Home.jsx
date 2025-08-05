@@ -10,7 +10,7 @@ const Home = () => {
     const [searchTerm, setSearchTerm] = useState("");
 
     // Charger seulement les 100 premiers Pokémon
-    const url = "https://pokeapi.co/api/v2/pokemon?limit=100";
+    const url = "https://pokeapi.co/api/v2/pokemon?limit=1025";
 
     const pokeFun = async () => {
         setLoading(true);
